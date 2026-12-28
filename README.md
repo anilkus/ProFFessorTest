@@ -1,36 +1,77 @@
 # ProFFessorTest
 
-*Türk akademisinde gerçek ölçüt arayan bir platform.*
-Akademisyeni yalnızca yayın/proje kriterine göre değil, daha kapsamlı değerlendiren gerçekci bir platform !
+[English](#english) · [Deutsch](#deutsch) · [Español](#español) · [Türkçe](#türkçe)
 
----
-
-## Türkçe
-
-Türkiye'de akademik yükselme sistemi uzun süredir aynı soruyu doğuruyordu: yayın sayısı mı, yoksa gerçek etki mi? ProFFessorTest bu soruyu ciddiye alarak başladı.
-
-Platform, bir akademisyeni değerlendirmek için hocadan tek satır bilgi almıyor. Bunun yerine OpenAlex akademik veritabanından H-indeksi, atıf sayısı, uluslararası işbirliği ve son yayın aktivitesini otomatik çekiyor. ORCID'den etkinlik, proje, ödül ve hakemlik kayıtlarını alıyor. Öğrenci ve mezun değerlendirmeleri ağırlıklı bir puanlama sistemiyle işleniyor ve her yorum admin onayından geçiyor.
-
-Sonuçta ortaya çıkan şey tek bir sayı değil: mevcut unvana yeterlilik, bir üst kademeye uzaklık, eksik kriterler ve tahmini süre. Yüksek puan alan hoca övgü almıyor, düşük puan alan ceza almıyor. Sistem sadece olduğu hali gösteriyor.
-
-Şu an beta aşamasında. Kurumsal kullanım ve gerçek veri entegrasyonu için yol haritası devam ediyor.
-
-**Teknik yapı:** Tek HTML dosyası, sıfır framework. Veri katmanı için Supabase (isteğe bağlı), akademik veri için OpenAlex ve ORCID API (ücretsiz, anahtarsız). Puan, açık ve sabit bir formülle tarayıcıda hesaplanır; ücretli bir AI servisi kullanılmaz.
-
----
+**https://anilkus.github.io/ProFFessorTest/**
 
 ## English
 
-The Turkish academic promotion system has long produced the same question: does publication count actually mean anything? ProFFessorTest started by taking that question seriously.
+Does publication count alone say anything about an academic? ProFFessorTest combines open publication data, activities and student reviews for Turkish universities in one transparent score.
 
-The platform never asks the academic to input anything. Instead, it pulls H-index, citation count, international collaboration rate, and recent publication activity directly from the OpenAlex database. It pulls activities, projects, awards and peer-review records from ORCID. Student and alumni reviews go through a weighted scoring system, with every submission requiring admin approval before it affects the score.
+**Features**
 
-What comes out isn't a single verdict. The platform shows how well a person fits their current title, how far they are from the next level, what's missing, and roughly how long it might take to close the gap. High scores don't earn praise. Low scores don't trigger punishment. The system just shows what's there.
+- H-index, citations, international collaboration and recent work from OpenAlex
+- Activities, projects, awards and peer reviews from ORCID
+- Student and alumni reviews that count only after admin approval
+- Shows how well someone fits their current title, what is missing for the next one, and roughly how long it may take
 
-Currently in beta. Roadmap includes institutional deployment and direct integration with formal academic registries.
+**Good to know**
 
-**Stack:** Single HTML file, no framework. Optional Supabase for persistent storage, OpenAlex and ORCID APIs (free, no key) for academic data. Scores come from a fixed, transparent formula computed in the browser; no paid AI service.
+- Beta. Scores come from a fixed, open formula computed in the browser; no paid AI service is used.
+- Single HTML file, optional Supabase storage (`supabase/schema.sql`).
+- A score is a reading of open data, not an official assessment.
+
+## Deutsch
+
+Sagt allein die Zahl der Publikationen etwas über eine Person in der Wissenschaft aus? ProFFessorTest verbindet offene Publikationsdaten, Aktivitäten und Bewertungen von Studierenden für türkische Universitäten in einem transparenten Wert.
+
+**Funktionen**
+
+- H-Index, Zitationen, internationale Zusammenarbeit und aktuelle Arbeiten aus OpenAlex
+- Aktivitäten, Projekte, Preise und Gutachten aus ORCID
+- Bewertungen von Studierenden und Ehemaligen zählen erst nach Freigabe durch die Administration
+- Zeigt, wie gut jemand zum aktuellen Titel passt, was zum nächsten fehlt und wie lange es ungefähr dauern könnte
+
+**Gut zu wissen**
+
+- Beta. Die Werte entstehen im Browser nach einer festen, offenen Formel; kein kostenpflichtiger KI-Dienst.
+- Eine HTML-Datei, Supabase als optionaler Speicher (`supabase/schema.sql`).
+- Der Wert ist eine Lesart offener Daten, keine offizielle Beurteilung.
+
+## Español
+
+¿Dice algo de un académico el número de publicaciones por sí solo? ProFFessorTest reúne datos abiertos de publicaciones, actividades y opiniones de estudiantes de universidades turcas en una puntuación transparente.
+
+**Funciones**
+
+- Índice H, citas, colaboración internacional y trabajos recientes desde OpenAlex
+- Actividades, proyectos, premios y revisiones por pares desde ORCID
+- Las opiniones de estudiantes y egresados solo cuentan tras la aprobación de un administrador
+- Muestra cuánto encaja alguien en su categoría actual, qué le falta para la siguiente y cuánto podría tardar
+
+**Conviene saber**
+
+- Beta. La puntuación se calcula en el navegador con una fórmula fija y abierta; no se usa ningún servicio de IA de pago.
+- Un solo archivo HTML, con Supabase opcional (`supabase/schema.sql`).
+- La puntuación es una lectura de datos abiertos, no una evaluación oficial.
+
+## Türkçe
+
+Yayın sayısı bir akademisyen hakkında tek başına ne söyler? ProFFessorTest, Türkiye'deki üniversiteler için açık yayın verisini, etkinlikleri ve öğrenci yorumlarını tek bir şeffaf puanda birleştirir.
+
+**Özellikler**
+
+- OpenAlex'ten H-indeksi, atıf, uluslararası işbirliği ve güncel yayınlar
+- ORCID'den etkinlik, proje, ödül ve hakemlik kayıtları
+- Ancak yönetici onayından sonra puana giren öğrenci ve mezun yorumları
+- Mevcut unvana uygunluğu, bir üst unvan için eksikleri ve yaklaşık süreyi gösterir
+
+**Bilmekte fayda var**
+
+- Beta aşamasında. Puan, açık ve sabit bir formülle tarayıcıda hesaplanır; ücretli yapay zeka servisi kullanılmaz.
+- Tek HTML dosyası, isteğe bağlı Supabase (`supabase/schema.sql`).
+- Puan, açık verinin bir okumasıdır, resmi bir değerlendirme değildir.
 
 ---
 
-*ProFFessorTest — because a title should mean something.*
+[Anıl Kuş](https://anilkus.github.io/)
