@@ -8,6 +8,8 @@
 
 Does publication count alone say anything about an academic? ProFFessorTest combines open publication data, activities and student reviews for Turkish universities in one transparent score.
 
+The interface is in Turkish and English (`dil.js`); switch with the button or `?lang=en`.
+
 **Features**
 
 - H-index, citations, international collaboration and recent work from OpenAlex
@@ -24,6 +26,8 @@ Does publication count alone say anything about an academic? ProFFessorTest comb
 ## Deutsch
 
 Sagt allein die Zahl der Publikationen etwas über eine Person in der Wissenschaft aus? ProFFessorTest verbindet offene Publikationsdaten, Aktivitäten und Bewertungen von Studierenden für türkische Universitäten in einem transparenten Wert.
+
+Die Oberfläche gibt es auf Türkisch und Englisch (`dil.js`); Wechsel per Knopf oder `?lang=en`.
 
 **Funktionen**
 
@@ -42,6 +46,8 @@ Sagt allein die Zahl der Publikationen etwas über eine Person in der Wissenscha
 
 ¿Dice algo de un académico el número de publicaciones por sí solo? ProFFessorTest reúne datos abiertos de publicaciones, actividades y opiniones de estudiantes de universidades turcas en una puntuación transparente.
 
+La interfaz está en turco e inglés (`dil.js`); se cambia con el botón o con `?lang=en`.
+
 **Funciones**
 
 - Índice H, citas, colaboración internacional y trabajos recientes desde OpenAlex
@@ -58,6 +64,8 @@ Sagt allein die Zahl der Publikationen etwas über eine Person in der Wissenscha
 ## Türkçe
 
 Yayın sayısı bir akademisyen hakkında tek başına ne söyler? ProFFessorTest, Türkiye'deki üniversiteler için açık yayın verisini, etkinlikleri ve öğrenci yorumlarını tek bir şeffaf puanda birleştirir.
+
+Arayüz Türkçe ve İngilizce (`dil.js`); düğmeyle ya da `?lang=en` ile değişir.
 
 **Özellikler**
 

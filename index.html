@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<script src="dil.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#16794d">
 <meta name="description" content="Transparent academic evaluation for Turkish universities. ProFFessorTest pulls real data from OpenAlex — H-index, citations, international collaboration — combines it with admin-approved student reviews, and maps each academic against their current title. No self-reporting. No gaming the system. Just what the data says.">
@@ -1059,7 +1060,7 @@ function acSearch(q){
         var inst=acInst(a);
         var h=(a.summary_stats||{}).h_index;
         return'<div class="ac-item" onmousedown="acPick('+i+')"><div class="ac-name">'+escH(a.display_name)+'</div><div class="ac-meta">'+
-          (inst?escH(inst)+' · ':'')+(a.works_count||0)+' yayın · '+(a.cited_by_count||0).toLocaleString('tr')+' atıf'+(h!=null?' · h:'+h:'')+(a.orcid?' · ORCID':'')+'</div></div>';
+          (inst?escH(inst)+' · ':'')+(a.works_count||0)+' yayın · '+(a.cited_by_count||0).toLocaleString(EN?'en':'tr')+' atıf'+(h!=null?' · h:'+h:'')+(a.orcid?' · ORCID':'')+'</div></div>';
       }).join(''));
     }).catch(function(){if(seq===AC_SEQ)acShow('<div class="ac-msg">OpenAlex\'e ulaşılamadı.</div>');});
 }
@@ -1183,7 +1184,7 @@ function showDataPanel(d){
   if(d.found){
     document.getElementById('dpgrid').innerHTML=
       stat('H-indeksi',d.h_index,'',d.h_index>=10?'var(--moss2)':d.h_index>=5?'var(--warn)':'var(--danger)')+
-      stat('Toplam atıf',d.cited_by_count.toLocaleString('tr'),'')+
+      stat('Toplam atıf',d.cited_by_count.toLocaleString(EN?'en':'tr'),'')+
       stat('Toplam yayın',d.works_count,'')+
       stat('10+ atıflı yayın',d.i10_index,'i10-indeksi');
     document.getElementById('dpgrid2').innerHTML=
@@ -1291,8 +1292,8 @@ function puanla(d,cp,isim,uni,bol,unv){
   var r={isim:d.name||isim,univan:uni+(bol?' · '+bol:''),toplam_puan:toplam,grade:grade,etiketler:tags,boyutlar:dims,bulgular:bulg,uyum:uyum,sonraki:sonraki};
   if(up!=null&&up<40&&mx>=50&&UNVAN_ONCEKI[unv])r.oneri_unvan=UNVAN_ONCEKI[unv];
 
-  var dimTxt=dims.map(function(x){return DIMTR[x.isim]+': '+(x.puan==null?'veri yok':x.puan+'/'+x.max);}).join('\n');
-  r.analiz='Toplam puan '+(toplam==null?'hesaplanamadı':toplam+'/100')+' (verisi olan boyutların toplamı '+mx+' puan üzerinden ölçeklendi).\n\n'+dimTxt+
+  var dimTxt=dims.map(function(x){return cevir(DIMTR[x.isim])+': '+(x.puan==null?cevir('veri yok'):x.puan+'/'+x.max);}).join('\n');
+  r.analiz=EN?'Total score '+(toplam==null?'could not be calculated':toplam+'/100')+' (scaled from the '+mx+' points of the dimensions that have data).\n\n'+dimTxt+'\n\nSources: '+[d.found?'OpenAlex':null,o?'ORCID':null,cp&&cp.count?cp.count+' approved student/alumni reviews':null].filter(Boolean).join(', ')+'.':'Toplam puan '+(toplam==null?'hesaplanamadı':toplam+'/100')+' (verisi olan boyutların toplamı '+mx+' puan üzerinden ölçeklendi).\n\n'+dimTxt+
     '\n\nKaynaklar: '+[d.found?'OpenAlex':null,o?'ORCID':null,cp&&cp.count?cp.count+' onaylı öğrenci/mezun değerlendirmesi':null].filter(Boolean).join(', ')+'.';
   return r;
 }
@@ -1424,7 +1425,7 @@ function kfAra(page){
     if(seq!==KF_SEQ)return;
     KF_RES=d.results||[];var n=(d.meta||{}).count||0;
     var son=Math.max(1,Math.ceil(Math.min(n,10000)/KF_PER));
-    document.getElementById('kf-count').innerHTML=n?'<b>'+n.toLocaleString('tr')+'</b> akademisyen · sayfa '+KF_PAGE+' / '+son.toLocaleString('tr'):'';
+    document.getElementById('kf-count').innerHTML=n?'<b>'+n.toLocaleString(EN?'en':'tr')+'</b> akademisyen · sayfa '+KF_PAGE+' / '+son.toLocaleString(EN?'en':'tr'):'';
     if(!KF_RES.length){list.innerHTML='<div class="kf-msg">Bu filtrelerle kimse bulunamadı. Bir filtreyi kaldırmayı dene.</div>';return;}
     list.innerHTML=KF_RES.map(kfKart).join('');
     kfPager(son);
@@ -1441,7 +1442,7 @@ function kfKart(a,i){
   var s=a.summary_stats||{};
   return'<div class="kcard"><div><h3>'+escH(a.display_name)+'</h3><div class="kc-inst">'+(inst?escH(inst.display_name):'Kurum bilgisi yok')+(u&&u.sehir?' · 📍 '+escH(kfSehirAd(u.sehir)):'')+'</div>'+
     '<div class="kc-tags">'+tags.slice(0,4).join('')+'</div>'+
-    '<div class="kc-stats"><span><b>'+(s.h_index!=null?s.h_index:'–')+'</b>h-indeks</span><span><b>'+(a.works_count||0).toLocaleString('tr')+'</b>yayın</span><span><b>'+(a.cited_by_count||0).toLocaleString('tr')+'</b>atıf</span></div></div>'+
+    '<div class="kc-stats"><span><b>'+(s.h_index!=null?s.h_index:'–')+'</b>h-indeks</span><span><b>'+(a.works_count||0).toLocaleString(EN?'en':'tr')+'</b>yayın</span><span><b>'+(a.cited_by_count||0).toLocaleString(EN?'en':'tr')+'</b>atıf</span></div></div>'+
     '<div class="kc-act"><button class="btn primary" onclick="kfAnaliz('+i+')">Analiz et</button><button class="btn" onclick="kfDegerlendir('+i+')">Değerlendir</button></div></div>';
 }
 function kfPager(son){
